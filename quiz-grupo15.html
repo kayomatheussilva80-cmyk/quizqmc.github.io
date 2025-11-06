@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Relâmpago - Grupo 15</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #e1bee7);
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #4a148c;
+    }
+    .question {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+    .options button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background: #d1c4e9;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .options button:hover {
+      background: #b39ddb;
+    }
+    .correct {
+      background: #a5d6a7 !important;
+    }
+    .wrong {
+      background: #ef9a9a !important;
+    }
+    .next-btn {
+      background: #7e57c2;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 20px;
+      display: none;
+    }
+    .next-btn:hover {
+      background: #5e35b1;
+    }
+    .result {
+      font-size: 1.3rem;
+      margin-top: 20px;
+      color: #4a148c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Desafio do Grupo 15</h1>
+    <div id="quiz">
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+      <button class="next-btn" id="nextBtn">Próxima Pergunta</button>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      { q: 'Qual elemento do grupo 15 é gasoso em condições normais?', options: ['Fósforo', 'Nitrogênio', 'Antimônio'], correct: 1 },
+      { q: 'Qual elemento do grupo 15 brilha no escuro?', options: ['Fósforo', 'Arsênio', 'Bismuto'], correct: 0 },
+      { q: 'O arsênio (As) é conhecido por ser:', options: ['Um veneno', 'Um gás inerte', 'Um fertilizante'], correct: 0 },
+      { q: 'O elemento mais metálico do grupo 15 é:', options: ['Nitrogênio', 'Antimônio', 'Bismuto'], correct: 2 },
+      { q: 'Qual desses elementos é sintético e radioativo?', options: ['Arsênio', 'Moscóvio', 'Fósforo'], correct: 1 },
+      { q: 'O nitrogênio (N₂) é pouco reativo porque:', options: ['É um gás nobre', 'Tem ligação tripla muito forte', 'É metálico'], correct: 1 },
+      { q: 'O fósforo branco é conhecido por ser:', options: ['Muito reativo e inflamável', 'Usado em cosméticos', 'Um gás tóxico'], correct: 0 },
+      { q: 'Qual desses elementos é usado em cosméticos e medicamentos?', options: ['Arsênio', 'Bismuto', 'Fósforo'], correct: 1 },
+      { q: 'Qual é o estado físico predominante dos elementos do grupo 15 (exceto o nitrogênio)?', options: ['Sólido', 'Gasoso', 'Líquido'], correct: 0 },
+      { q: 'Em ordem crescente de caráter metálico (de cima para baixo), temos:', options: ['Bi → N → P → Sb', 'N → P → As → Sb → Bi', 'Sb → As → P → N → Bi'], correct: 1 }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.getElementById('options');
+    const nextBtn = document.getElementById('nextBtn');
+    const resultEl = document.getElementById('result');
+
+    function loadQuestion() {
+      const qData = quizData[current];
+      questionEl.textContent = `${current + 1}. ${qData.q}`;
+      optionsEl.innerHTML = '';
+      resultEl.textContent = '';
+      nextBtn.style.display = 'none';
+
+      qData.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(i, btn);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected, btn) {
+      const correct = quizData[current].correct;
+      const buttons = optionsEl.querySelectorAll('button');
+      buttons.forEach(b => b.disabled = true);
+
+      if (selected === correct) {
+        btn.classList.add('correct');
+        score++;
+        resultEl.textContent = '✅ Correto!';
+      } else {
+        btn.classList.add('wrong');
+        resultEl.textContent = `❌ Errado! Resposta correta: ${quizData[current].options[correct]}`;
+      }
+
+      nextBtn.style.display = 'inline-block';
+    }
+
+    nextBtn.onclick = () => {
+      current++;
+      if (current < quizData.length) {
+        loadQuestion();
+      } else {
+        showFinal();
+      }
+    };
+
+    function showFinal() {
+      questionEl.textContent = '🎉 Fim do Quiz!';
+      optionsEl.innerHTML = '';
+      resultEl.innerHTML = `<strong>Você acertou ${score} de ${quizData.length} perguntas!</strong>`;
+      nextBtn.style.display = 'none';
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
